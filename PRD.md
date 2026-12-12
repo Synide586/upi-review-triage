@@ -10,8 +10,6 @@ UPI apps already show a status such as "pending" when a payment gets stuck. Revi
 
 Often the money comes back on its own within days. **The user just isn't told clearly, and some pay twice in the meantime.**
 
-**What apps show today:** *(to fill in from a real screenshot of a failed or pending payment)*
-
 ## Who it's for
 
 Anyone whose UPI payment failed or is pending.
