@@ -25,13 +25,11 @@ Anyone whose UPI payment failed or is pending.
 | Failed, money taken | "₹X was debited. It will be returned by [date]." |
 | Refunded | "₹X has been returned to your account." (sent as a notification) |
 
-**Part 2: Duplicate-payment warning (new).** If a payment is still pending and the user starts paying **the same person the same amount**, show:
-
+**Part 2: Duplicate-payment warning (new).** If a payment is still pending and the user starts paying **the same person the same amount** :
+> Return 409 Conflict error code as response and show the below message.
 > "Your ₹500 payment to Ramesh is still being confirmed. Paying again may charge you twice. **Wait** or **Pay anyway**?"
 
 The user can still pay. The warning only makes sure it's a deliberate choice.
-
-**Not in this version:** speeding up the refunds themselves, and refunds for bookings or purchases.
 
 ## Success metrics
 
@@ -40,14 +38,4 @@ The user can still pay. The warning only makes sure it's a deliberate choice.
 | **Support tickets per 1,000 failed payments** (main metric) | Down |
 | Repeat payments to the same person and amount while the first is pending | Down |
 | Refunds that arrive by the date shown | Stays high (we must not show wrong dates) |
-| Users who tap "Pay anyway" and the first payment then succeeds | Watch: shows whether the warning stops real double charges or just adds friction |
-
-There's no baseline yet; these would be measured before launch.
-
-## Biggest open question
-
-Does the app already know, for each failed payment, whether money was debited and when it will be returned? If yes, Part 1 is about a one-week build. Part 2 only needs to know a payment is pending, which the app already shows, so it's small either way.
-
-## Note
-
-This feature needs **no AI**. It's plain status logic. AI was useful earlier, to find this problem in thousands of reviews, but not to solve it.
+| Users who tap "Pay anyway" and the first payment then succeeds | Watch: shows whether the warning stops real double charges or just adds friction
